@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Gallery | Landlock Helical</title>
+<meta name="description" content="Photos of Landlock Helical helical pier footings and deck work in Minnesota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Palette: logo black and white, plus the maroon from landlockhelical.com */
+    --ink: #111111;          /* logo black */
+    --charcoal: #232323;
+    --maroon: #7c3737;       /* site header color */
+    --maroon-dark: #5e2828;
+    --maroon-tint: #e8b4b4;  /* readable maroon for text on dark backgrounds */
+    --gray: #5f5f5f;
+    --light: #f4f4f4;
+    --line: #e2e2e2;
+    --white: #ffffff;
+    --star: #f5b301;
+    --radius: 10px;
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--charcoal); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0 0 .5em; line-height: 1.12; color: var(--ink); }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 800; letter-spacing: -.015em; }
+  h3 { font-size: 1.2rem; font-weight: 700; }
+  p { margin: 0 0 1em; }
+  .wrap { width: min(var(--max), 92%); margin: 0 auto; }
+  .eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); margin-bottom: .75rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem 1.7rem; border-radius: 999px; font-weight: 700; font-size: 1rem; text-decoration: none; font-family: inherit; border: 2px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .btn-accent { background: var(--maroon); color: #fff; }
+  .btn-accent:hover { background: var(--maroon-dark); }
+  .btn-ghost { border-color: rgba(255,255,255,.7); color: #fff; background: transparent; }
+  .btn-ghost:hover { background: #fff; color: var(--ink); }
+
+  /* Top bar */
+  .topbar { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 50; }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; height: 84px; }
+  .logo img { height: 60px; width: auto; }
+  .topnav { display: flex; align-items: center; gap: 1.6rem; }
+  .topnav a { text-decoration: none; font-weight: 600; font-size: .92rem; color: #e6e6e6; }
+  .topnav a:hover { color: var(--maroon-tint); }
+  .topnav .phone { color: #fff; background: var(--maroon); padding: .55rem 1.1rem; border-radius: 999px; font-weight: 700; }
+  .topnav .phone:hover { color: #fff; background: var(--maroon-dark); }
+  .menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 1.7rem; cursor: pointer; }
+
+  /* Hero */
+  .hero { position: relative; color: #fff; min-height: 640px; display: flex; align-items: center;
+    background:
+      linear-gradient(90deg, rgba(17,17,17,.94) 0%, rgba(17,17,17,.75) 50%, rgba(17,17,17,.45) 100%),
+      url("../shared/images/site-1.jpg") center / cover no-repeat; }
+  .hero-inner { position: relative; z-index: 1; padding: 5rem 0; max-width: 780px; }
+  .hero h1 { color: #fff; }
+  .hero h1 .yl { color: var(--maroon-tint); }
+  .hero .sub { font-size: 1.15rem; color: #e4e4e4; max-width: 38rem; margin-bottom: 2rem; }
+  .hero .sub strong { color: #fff; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .pill-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 2.25rem; }
+  .pill { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); padding: .45rem .9rem; border-radius: 999px; font-size: .85rem; font-weight: 600; color: #fff; }
+
+  /* Trust strip */
+  .strip { background: var(--maroon); color: #fff; }
+  .strip .wrap { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem; padding: 1.1rem 0; font-weight: 700; font-size: .95rem; }
+
+  section { padding: 5.5rem 0; }
+  .center { text-align: center; }
+  .lead { color: var(--gray); font-size: 1.08rem; max-width: 46rem; }
+  .center .lead { margin: 0 auto; }
+  .bg-light { background: var(--light); }
+
+  /* What we build cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .card { background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; text-align: left; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(17,17,17,.08); }
+  .card-photo { height: 200px; background: var(--ink) center / cover no-repeat; }
+  .card-body { padding: 1.75rem; display: flex; flex-direction: column; flex: 1; }
+  .card .icon { width: 56px; height: 56px; border-radius: 14px; background: var(--ink); display: grid; place-items: center; margin-bottom: 1.25rem; }
+  .card .icon svg { width: 30px; height: 30px; color: #fff; }
+  .card p { color: var(--gray); font-size: .95rem; }
+  .card .price { font-weight: 800; color: var(--ink); margin-top: auto; padding-top: .6rem; }
+  .card .more { text-decoration: none; font-weight: 700; color: var(--maroon); margin-top: .5rem; border-bottom: 2px solid var(--maroon); align-self: flex-start; }
+
+  /* Question-style trust blocks */
+  .qa { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .qa-item { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 2rem; }
+  .qa-item .q { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--maroon-tint); font-weight: 700; margin-bottom: .6rem; }
+  .qa-item h3 { color: #fff; font-size: 1.3rem; }
+  .qa-item p { color: #c9c9c9; margin: 0; font-size: .95rem; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .step { border-top: 4px solid var(--maroon); padding-top: 1.25rem; }
+  .step .n { font-size: 2.6rem; font-weight: 800; color: var(--ink); line-height: 1; margin-bottom: .6rem; }
+  .step p { color: var(--gray); font-size: .95rem; margin: 0; }
+
+  /* Pricing band */
+  .price-band { background: var(--maroon); color: #fff; padding: 4.5rem 0; }
+  .price-band .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
+  .price-band h2 { color: #fff; }
+  .price-band p { color: #f3e3e3; font-size: 1.05rem; }
+  .price-band .eyebrow { color: #f3e3e3; }
+  .price-box { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 2.25rem; text-align: center; }
+  .price-box .big { font-size: 3.4rem; font-weight: 800; color: #fff; line-height: 1; }
+  .price-box .per { color: #c9c9c9; margin-bottom: 1.5rem; }
+  .price-box .btn { width: 100%; }
+
+  /* Reviews */
+  .reviews-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .reviews-rating { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+  .reviews-rating .rating-num { font-size: 1.6rem; font-weight: 800; color: var(--ink); }
+  .reviews-rating .rating-stars, .reviews-rating { color: var(--ink); }
+  .rating-stars { color: var(--star); letter-spacing: .1em; }
+  .carousel-ctrl { display: flex; gap: .6rem; }
+  .carousel-ctrl button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); font-size: 1.2rem; cursor: pointer; color: var(--ink); }
+  .carousel-ctrl button:hover { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+  .reviews-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 360px); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .25rem .1rem 1.25rem; scrollbar-width: none; }
+  .reviews-track::-webkit-scrollbar { display: none; }
+  .review-card { scroll-snap-align: start; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: flex; flex-direction: column; }
+  .review-stars { color: var(--star); letter-spacing: .1em; margin-bottom: .6rem; }
+  .review-text { flex: 1; font-size: .93rem; color: #2b2b2b; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem; }
+  .review-card footer { font-size: .85rem; color: var(--gray); border-top: 1px solid var(--line); padding-top: .75rem; }
+  .review-card footer strong { color: var(--ink); }
+  .review-card footer a { color: var(--ink); }
+  .review-placeholder { justify-content: center; align-items: center; text-align: center; color: var(--gray); background: var(--light); border-style: dashed; }
+  .reviews-foot { text-align: center; margin-top: 1.5rem; }
+  .reviews-foot a { font-weight: 700; color: var(--maroon); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-art { border-radius: var(--radius); min-height: 420px; background: var(--ink) url("../shared/images/site-2.jpg") center / cover no-repeat; position: relative; }
+  .about-art .badge { position: absolute; left: 1.25rem; bottom: 1.25rem; background: var(--maroon); color: #fff; font-weight: 700; padding: .55rem 1rem; border-radius: 999px; font-size: .9rem; }
+  .about ul { padding-left: 1.2rem; color: var(--charcoal); }
+  .about li { margin-bottom: .5rem; }
+
+  /* Final CTA */
+  .final { background: var(--ink); color: #fff; text-align: center; padding: 5rem 0; }
+  .final h2 { color: #fff; }
+  .final p { color: #c9c9c9; font-size: 1.1rem; max-width: 36rem; margin: 0 auto 2rem; }
+  .final .hero-cta { justify-content: center; }
+  .contact-line { margin-top: 2rem; color: #c9c9c9; }
+  .contact-line a { color: var(--maroon-tint); font-weight: 700; text-decoration: none; }
+
+  footer.site { background: #0a0a0a; color: #9a9a9a; padding: 3rem 0 2rem; font-size: .9rem; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  footer.site strong { color: #fff; }
+  footer.site a { color: #d0d0d0; text-decoration: none; }
+  footer.site .fine { width: 100%; border-top: 1px solid #262626; padding-top: 1.25rem; font-size: .8rem; }
+  footer.site .foot-logo { height: 56px; width: auto; margin-bottom: .75rem; }
+
+  /* Mobile sticky call */
+  .mobile-call { display: none; }
+
+  @media (max-width: 920px) {
+    .topnav { display: none; }
+    .topnav.open { display: flex; flex-direction: column; position: absolute; top: 84px; left: 0; right: 0; background: var(--ink); padding: 1rem 4% 1.5rem; gap: 1rem; align-items: flex-start; }
+    .menu-btn { display: block; }
+    .price-band .wrap, .about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero { min-height: 560px; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 4rem 0; }
+    .mobile-call { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: var(--maroon); padding: .9rem; justify-content: center; font-weight: 800; text-decoration: none; color: #fff; box-shadow: 0 -6px 20px rgba(0,0,0,.2); }
+    body { padding-bottom: 56px; }
+    .carousel-ctrl { display: none; }
+  }
+
+  /* Sub-pages (warranty, gallery) */
+  .doc-hero { background: var(--ink); color: #fff; padding: 4rem 0 3.5rem; }
+  .doc-hero h1 { color: #fff; margin: 0; }
+  .doc-hero .eyebrow { color: var(--maroon-tint); }
+  .doc { padding: 4rem 0 5rem; }
+  .doc.narrow, .narrow { max-width: 860px; }
+  .doc h2 { font-size: 1.45rem; margin: 2.25rem 0 .6rem; }
+  .doc p { color: #2b2b2b; }
+  .doc .lead { font-size: 1.1rem; color: #2b2b2b; }
+  .doc-list { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .doc-list li { position: relative; padding: .55rem 0 .55rem 1.6rem; border-bottom: 1px solid var(--line); color: #2b2b2b; }
+  .doc-list li::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: .55rem; height: .55rem; background: var(--maroon); border-radius: 50%; }
+  .doc-contact { margin-top: 2.5rem; padding: 1.5rem; background: var(--light, #f4f4f4); border-left: 4px solid var(--maroon); }
+  .doc-contact a { color: var(--ink); font-weight: 700; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .gallery-item { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(17,17,17,.08); }
+  .gallery-item img { width: 100%; height: 280px; object-fit: cover; display: block; }
+  .gallery-item figcaption { padding: .9rem 1rem; color: #2b2b2b; font-size: .95rem; }
+  .sub-nav-back { display: inline-block; margin-top: 2rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Landlock Helical home">
+      <img src="../shared/images/landlock-logo-white.png" alt="Landlock Helical">
+    </a>
+    <nav class="topnav" id="topnav">
+      <a href="index.html#services">What we do</a>
+      <a href="index.html#guarantees">Why us</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#about">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="warranty.html">Warranty</a>
+      <a class="phone" href="tel:+13202904395">320-290-4395</a>
+    </nav>
+    <button class="menu-btn" aria-label="Open menu" aria-controls="topnav" onclick="(function(b){var n=document.getElementById('topnav');var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})(this)">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="doc-hero">
+  <div class="wrap">
+    <span class="eyebrow">Project Gallery</span>
+    <h1>Recent Work</h1>
+  </div>
+</section>
+
+<section class="doc">
+  <div class="wrap">
+    <div class="gallery-grid">
+      <figure class="gallery-item"><img src="../shared/images/site-1.jpg" alt="Galvanized post base set in the lawn" loading="lazy"><figcaption>Galvanized post base set in the lawn</figcaption></figure>
+      <figure class="gallery-item"><img src="../shared/images/site-2.jpg" alt="Old concrete footing being removed" loading="lazy"><figcaption>Old concrete footing being removed</figcaption></figure>
+      <figure class="gallery-item"><img src="../shared/images/landlock-site-3.jpg" alt="Stacked helical pier shafts and plates" loading="lazy"><figcaption>Stacked helical pier shafts and plates</figcaption></figure>
+      <figure class="gallery-item"><img src="../shared/images/landlock-site-4.jpg" alt="New deck frame on posts" loading="lazy"><figcaption>New deck frame on posts</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <img class="foot-logo" src="../shared/images/landlock-logo-white.png" alt="Landlock Helical">
+      Certified installer of Minnesota-made helical piers<br>
+      Rogers, MN
+    </div>
+    <div>
+      <a href="tel:+13202904395">320-290-4395</a><br>
+      <a href="mailto:neil.worms@landlockhelical.com">neil.worms@landlockhelical.com</a>
+    </div>
+    <div>
+      <a href="gallery.html">Project Gallery</a><br>
+      <a href="warranty.html">Warranty</a>
+    </div>
+    <div class="fine">© Landlock Helical. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="mobile-call" href="tel:+13202904395">Call 320-290-4395</a>
+
+</body>
+</html>
